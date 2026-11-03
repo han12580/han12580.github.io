@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EVD: Learning Scale Consistent Endoscopic Video Depth by Optimizing Each Video</title>
+  <meta name="description" content="EVD: Learning Scale Consistent Endoscopic Video Depth by Optimizing Each Video. Paper results on SCARED, C3VD, Hamlyn, and SimCol3D.">
+  <meta property="og:title" content="EVD: Learning Scale Consistent Endoscopic Video Depth by Optimizing Each Video">
+  <meta property="og:image" content="https://han12580.github.io/EVD/assets/qualitative-comparison.webp">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="project-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header wrap">
+    <a class="identity" href="../"><span class="identity-mark">h.</span> han12580<span class="identity-detail"> / Research</span></a>
+    <nav class="project-nav" aria-label="Project navigation"><a href="#overview">Overview</a><a href="#results">Results</a><a href="../">All projects ↗</a></nav>
+  </header>
+  <main id="main">
+    <section class="project-hero">
+      <h1 class="paper-title"><span class="paper-name">EVD:</span> Learning Scale Consistent Endoscopic Video Depth by Optimizing Each Video</h1>
+      <div class="hero-links"><a class="button primary" href="#results">Results ↓</a><a class="button outline" href="assets/qualitative-comparison.webp">Open full-size figure ↗</a></div>
+    </section>
+    <div class="wrap">
+      <section class="project-section overview-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title">Overview</h2>
+        <p class="abstract-text">Monocular depth estimation supports endoscopic applications such as 3D reconstruction, measurement, and navigation. EVD learns scale consistent video depth from offline optimization of each training video, without ground truth depth supervision. A teacher produces dense pseudo labels with a common scale, and a streaming student uses short-, medium-, and long-term memory to retain scale information. Optional online point tracking corrects scale drift during inference.</p>
+      </section>
+      <section class="project-section" id="results" aria-labelledby="results-title">
+        <h2 id="results-title">Qualitative Results</h2>
+        <figure class="result-figure" id="results-scared">
+          <h3>SCARED</h3>
+          <a href="assets/qualitative-comparison.webp" aria-label="Open the full-size qualitative comparison">
+            <img class="result-image" src="assets/qualitative-comparison.webp" width="2283" height="1041" alt="Paper qualitative comparison on SCARED: 12 sampled frames. Rows show input, ground truth, EndoDAC, DA3, VDA, EVD-B with tracking, and the offline EVD teacher.">
+          </a>
+          <figcaption class="image-caption">Qualitative depth comparison on SCARED (dataset 8, keyframe 1). Columns show 12 frames sampled across the sequence, with frame index t. Each method uses a single scale factor to align the complete sequence, and all depth maps within the figure share the same color range. Brighter colors indicate smaller depths; gray denotes invalid ground truth. “Student” is EVD-B with scale tracking. Click any figure to view it at full resolution.</figcaption>
+        </figure>
+        <figure class="result-figure" id="results-c3vd">
+          <h3>C3VD</h3>
+          <a href="assets/qualitative-c3vd.webp" aria-label="Open the full-size C3VD comparison">
+            <img class="result-image" src="assets/qualitative-c3vd.webp" width="2283" height="1041" loading="lazy" alt="Paper qualitative comparison on the C3VD trans_t1_b test sequence: 12 frames with rows for input, ground truth, EndoDAC, DA3, VDA, student, and teacher.">
+          </a>
+          <figcaption class="image-caption">Qualitative comparison on the C3VD test sequence trans_t1_b, from the supplementary material. Rows show input, ground truth, EndoDAC, DA3, VDA, student, and teacher. The alignment and color conventions follow the SCARED comparison.</figcaption>
+        </figure>
+        <figure class="result-figure" id="results-hamlyn">
+          <h3>Hamlyn</h3>
+          <a href="assets/qualitative-hamlyn.webp" aria-label="Open the full-size Hamlyn comparison">
+            <img class="result-image" src="assets/qualitative-hamlyn.webp" width="2283" height="1041" loading="lazy" alt="Paper qualitative comparison on Hamlyn sequence r04: 12 frames with rows for input, ground truth, EndoDAC, DA3, VDA, student, and teacher.">
+          </a>
+          <figcaption class="image-caption">Qualitative comparison on Hamlyn sequence r04, from the supplementary material. Rows show input, ground truth, EndoDAC, DA3, VDA, student, and teacher. The alignment and color conventions follow the SCARED comparison.</figcaption>
+        </figure>
+        <figure class="result-figure" id="results-simcol3d">
+          <h3>SimCol3D</h3>
+          <a href="assets/qualitative-simcol3d.webp" aria-label="Open the full-size SimCol3D comparison">
+            <img class="result-image" src="assets/qualitative-simcol3d.webp" width="2283" height="1041" loading="lazy" alt="Paper qualitative comparison on SimCol3D test trajectory B5: 12 frames with rows for input, ground truth, EndoDAC, DA3, VDA, student, and teacher.">
+          </a>
+          <figcaption class="image-caption">Qualitative comparison on SimCol3D test trajectory B5, from the supplementary material. Rows show input, ground truth, EndoDAC, DA3, VDA, student, and teacher. The alignment and color conventions follow the SCARED comparison.</figcaption>
+        </figure>
+      </section>
+      <section class="project-section" id="benchmarks" aria-labelledby="benchmark-title">
+        <h2 id="benchmark-title">Quantitative Results</h2>
+        <p class="benchmark-intro">Depth estimation with one median-ratio alignment scale per sequence. The table summarizes AbsRel from the paper’s depth results; lower is better. C3VD and SCARED are the training domains, while Hamlyn and SimCol3D are unseen datasets.</p>
+        <div class="table-scroll" role="region" aria-label="Depth accuracy results; scroll horizontally on small screens" tabindex="0">
+          <table>
+            <caption>Absolute relative error (AbsRel) ↓</caption>
+            <thead>
+              <tr><th rowspan="2" scope="col">Method</th><th colspan="2" scope="colgroup">In-domain</th><th colspan="2" scope="colgroup">Unseen datasets</th></tr>
+              <tr><th scope="col">C3VD</th><th scope="col">SCARED</th><th scope="col">Hamlyn</th><th scope="col">SimCol3D</th></tr>
+            </thead>
+            <tbody>
+            <tr><th scope="row">Depth Anything V2</th><td>0.184</td><td>0.286</td><td>0.170</td><td>0.380</td></tr>
+            <tr><th scope="row">Depth Anything 3</th><td>0.135</td><td>0.176</td><td>0.110</td><td><strong>0.188</strong></td></tr>
+            <tr><th scope="row">Video Depth Anything</th><td>0.207</td><td>0.196</td><td>0.093</td><td>0.315</td></tr>
+            <tr><th scope="row">CUT3R</th><td>0.450</td><td>0.311</td><td>0.264</td><td>0.536</td></tr>
+            <tr><th scope="row">AF-SfMLearner</th><td>0.284</td><td>0.149</td><td>0.102</td><td>0.386</td></tr>
+            <tr><th scope="row">EndoDAC</th><td>0.238</td><td>0.153</td><td>0.094</td><td>0.323</td></tr>
+            <tr><th scope="row">EndoDAV</th><td>0.257</td><td>0.146</td><td>0.120</td><td>0.640</td></tr>
+            <tr><th scope="row">EndoDAV †</th><td>0.224</td><td>0.124</td><td>0.239</td><td>0.286</td></tr>
+            <tr><th scope="row">EndoStreamDepth ‡</th><td><strong>0.083</strong></td><td>0.267</td><td>0.146</td><td>0.218</td></tr>
+            <tr class="our-row"><th scope="row">EVD-S</th><td>0.095</td><td>0.101</td><td>0.099</td><td>0.203</td></tr>
+            <tr class="our-row"><th scope="row">EVD-B</th><td>0.096</td><td>0.090</td><td>0.085</td><td>0.203</td></tr>
+            <tr class="our-row"><th scope="row">EVD-S + tracking</th><td>0.090</td><td>0.063</td><td>0.063</td><td>0.203</td></tr>
+            <tr class="our-row"><th scope="row">EVD-B + tracking</th><td>0.094</td><td><strong>0.061</strong></td><td><strong>0.061</strong></td><td>0.195</td></tr>
+            <tr class="offline-row"><th scope="row">MegaSaM (offline)</th><td>0.230</td><td>0.063</td><td>—</td><td>—</td></tr>
+            <tr class="offline-row"><th scope="row">EVD teacher (offline)</th><td>0.074</td><td>0.037</td><td>—</td><td>—</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">EVD students use teacher pseudo labels without ground truth depth supervision. “+ tracking” adds optional online scale correction. † EndoDAV retrained on the same training videos. ‡ EndoStreamDepth uses C3VD ground truth depth supervision. Offline methods optimize each video and are excluded from ranking; bold marks the best result among non-offline methods. Both students include TGM.</p>
+      </section>
+      <section class="project-closure"><a class="text-link" href="../">← All projects</a><a class="text-link" href="../RC-EndoDepth/">RC-EndoDepth ↗</a></section>
+    </div>
+  </main>
+  <footer class="site-footer wrap"><span>© <span data-year>2026</span> han12580</span><span>EVD · Endoscopic Video Depth</span><a href="../">Research home ↗</a></footer>
+  <script src="../assets/site.js" defer></script>
+</body>
+</html>
