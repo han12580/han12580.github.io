@@ -1,13 +1,20 @@
 <!doctype html>
 <html lang="en">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>RC-EndoDepth · Relative and Scale-Consistent Endoscopic Depth</title><meta name="description" content="Self-supervised relative and scale-consistent depth estimation for endoscopic videos. Depth comparisons, reconstruction results, and video demonstrations."><meta name="theme-color" content="#ffffff"><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css"></head>
-<body class="project-page"><a class="skip-link" href="#main">Skip to content</a><header class="site-header wrap"><a class="identity" href="../"><span class="identity-mark">h.</span> han12580<span class="identity-detail"> / Research</span></a><nav class="project-nav" aria-label="Project navigation"><a href="#results">Results</a><a href="#videos">Videos</a><a href="../">All projects ↗</a></nav></header>
-<main id="main"><section class="project-hero compact-hero"><p class="eyebrow">Endoscopic vision · Self-supervised depth</p><h1 class="paper-title"><span class="paper-name">RC-EndoDepth</span></h1><p class="paper-subtitle">Relative and scale-consistent depth estimation<br>for endoscopic videos.</p><div class="hero-links"><a class="button primary" href="#results">View results ↓</a><a class="button outline" href="#videos">Videos ▷</a><a class="button outline" href="https://github.com/han12580/RC-EndoDepth">Code on GitHub ↗</a></div></section>
+<body class="project-page"><a class="skip-link" href="#main">Skip to content</a><header class="site-header wrap">
+    <a class="identity" href="../">Juntao Han</a>
+    <nav aria-label="Main navigation"><a href="../#research">Research</a><a href="../papers.html">Reading notes</a></nav>
+  </header>
+<main id="main"><section class="project-hero compact-hero"><h1 class="paper-title">RC-EndoDepth: Two-stage self-supervised depth and motion estimation with improved scale consistency in endoscopic videos</h1>
+      <p class="authors"><a href="../">Juntao Han</a>, Mingxiao Li, Ziming Zhang, Wenjun Tan, Yufei Wang</p>
+      <p>Northeastern University</p>
+      <p class="venue">Computerized Medical Imaging and Graphics · 2026</p>
+      <div class="hero-links"><a class="button" href="https://doi.org/10.1016/j.compmedimag.2026.102824">Paper</a><a class="button primary" href="#results">View results</a><a class="button outline" href="#videos">Videos</a><a class="button outline" href="https://github.com/han12580/RC-EndoDepth">Code on GitHub</a></div></section>
 <div class="wrap"><figure><img class="result-image" src="assets/res_recon.webp" alt="Reconstruction results for input, AF-SfMLearner, EndoDAC, Monodepth2, and RC-EndoDepth" width="2400" height="478"><figcaption class="image-caption">Reconstruction comparison. Left to right: input, AF-SfMLearner, EndoDAC, Monodepth2, and ours.</figcaption></figure>
-<section class="project-section" aria-labelledby="overview-title"><div class="section-topline"><span class="section-number">01 /</span><h2 id="overview-title">Overview</h2></div><p class="abstract-text">Maintaining a common depth scale across video frames is a challenge for surgical navigation and 3D reconstruction. RC-EndoDepth learns relative depth from a large-scale endoscopic dataset, then fine-tunes on video sequences for scale consistency. A ViT-based encoder–decoder estimates camera intrinsics for data with unknown camera parameters. Training does not require ground truth depth.</p></section>
-<section class="project-section" id="results" aria-labelledby="results-title"><div class="section-topline"><span class="section-number">02 /</span><h2 id="results-title">Qualitative Results</h2></div><p class="section-intro">Qualitative comparisons of predicted depth across endoscopic scenes.</p><figure><a href="assets/res_depth_2.webp"><img class="result-image" src="assets/res_depth_2.webp" alt="Depth estimation comparison: input, ground truth, AF-SfMLearner, EndoDAC, Monodepth2, and ours" width="2400" height="1923" loading="lazy"></a><figcaption class="image-caption">Rows show input, ground truth, AF-SfMLearner, EndoDAC, Monodepth2, and ours. Open the image to inspect details.</figcaption></figure></section>
+<section class="project-section" aria-labelledby="overview-title"><div class="section-topline"><h2 id="overview-title">Overview</h2></div><p class="abstract-text">Maintaining a common depth scale across video frames is a challenge for surgical navigation and 3D reconstruction. RC-EndoDepth learns relative depth from a large-scale endoscopic dataset, then fine-tunes on video sequences for scale consistency. A ViT-based encoder–decoder estimates camera intrinsics for data with unknown camera parameters. Training does not require ground truth depth.</p></section>
+<section class="project-section" id="results" aria-labelledby="results-title"><div class="section-topline"><h2 id="results-title">Qualitative Results</h2></div><p class="section-intro">Qualitative comparisons of predicted depth across endoscopic scenes.</p><figure><a href="assets/res_depth_2.webp"><img class="result-image" src="assets/res_depth_2.webp" alt="Depth estimation comparison: input, ground truth, AF-SfMLearner, EndoDAC, Monodepth2, and ours" width="2400" height="1923" loading="lazy"></a><figcaption class="image-caption">Rows show input, ground truth, AF-SfMLearner, EndoDAC, Monodepth2, and ours. Open the image to inspect details.</figcaption></figure></section>
 <section class="project-section" id="videos" aria-labelledby="video-title">
-  <div class="section-topline"><span class="section-number">03 /</span><h2 id="video-title">Videos</h2></div>
+  <div class="section-topline"><h2 id="video-title">Videos</h2></div>
   <div class="dual-video">
     <figure class="video-card">
       <h3>RC-EndoDepth · Ours</h3>
@@ -15,7 +22,7 @@
         <source src="assets/ours.mp4" type="video/mp4">
         <a href="assets/ours.mp4">Download video</a>
       </video>
-      <figcaption><a href="assets/ours.mp4" download>Download video ↗</a></figcaption>
+      <figcaption><a href="assets/ours.mp4" download>Download video</a></figcaption>
     </figure>
     <figure class="video-card">
       <h3>Comparison method</h3>
@@ -23,9 +30,21 @@
         <source src="assets/others.mp4" type="video/mp4">
         <a href="assets/others.mp4">Download video</a>
       </video>
-      <figcaption><a href="assets/others.mp4" download>Download video ↗</a></figcaption>
+      <figcaption><a href="assets/others.mp4" download>Download video</a></figcaption>
     </figure>
   </div>
 </section>
-<section class="project-closure"><div><h2>Related project</h2><p>See EVD for video depth with long-range scale consistency.</p></div><a class="button outline" href="../EVD/">Explore EVD ↗</a></section></div>
-</main><footer class="site-footer wrap"><span>© <span data-year>2026</span> han12580</span><span>RC-EndoDepth</span><a href="../">Research home ↗</a></footer><script src="../assets/site.js" defer></script></body></html>
+<section class="project-section">
+  <h2>BibTeX</h2>
+  <pre tabindex="0"><code>@article{han2026rcendodepth,
+  title = {RC-EndoDepth: Two-stage self-supervised depth and motion estimation with improved scale consistency in endoscopic videos},
+  author = {Han, Juntao and Li, Mingxiao and Zhang, Ziming and Tan, Wenjun and Wang, Yufei},
+  journal = {Computerized Medical Imaging and Graphics},
+  volume = {135},
+  pages = {102824},
+  year = {2026},
+  doi = {10.1016/j.compmedimag.2026.102824}
+}</code></pre>
+</section>
+<section class="project-closure"><div><h2>Related project</h2><p>See EVD for video depth with long-range scale consistency.</p></div><a class="button outline" href="../EVD/">Explore EVD</a></section></div>
+</main><footer class="site-footer wrap"><span>© <span data-year>2026</span> Juntao Han</span><span>RC-EndoDepth</span><a href="../">Research home</a></footer><script src="../assets/site.js" defer></script></body></html>

@@ -14,15 +14,26 @@
 <body class="project-page">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header wrap">
-    <a class="identity" href="../"><span class="identity-mark">h.</span> han12580<span class="identity-detail"> / Research</span></a>
-    <nav class="project-nav" aria-label="Project navigation"><a href="#overview">Overview</a><a href="#results">Results</a><a href="../">All projects ↗</a></nav>
+    <a class="identity" href="../">Juntao Han</a>
+    <nav aria-label="Main navigation"><a href="../#research">Research</a><a href="../papers.html">Reading notes</a></nav>
   </header>
   <main id="main">
     <section class="project-hero">
       <h1 class="paper-title"><span class="paper-name">EVD:</span> Learning Scale Consistent Endoscopic Video Depth by Optimizing Each Video</h1>
-      <div class="hero-links"><a class="button primary" href="#results">Results ↓</a><a class="button outline" href="https://github.com/han12580/EVD">Code on GitHub ↗</a><a class="button outline" href="assets/qualitative-comparison.webp">Open full-size figure ↗</a></div>
+      <p class="venue">Manuscript under submission</p>
+      <div class="hero-links"><a class="button primary" href="#results">Results</a><a class="button outline" href="https://github.com/han12580/EVD">Code on GitHub</a><a class="button outline" href="assets/qualitative-comparison.webp">Open full-size figure</a></div>
     </section>
     <div class="wrap">
+      <figure class="teaser"><div class="filmstrip">
+<img src="assets/frames/input-0.webp" alt="Input, frame 0" width="186" height="149">
+<img src="assets/frames/input-429.webp" alt="Input, frame 429" width="186" height="149">
+<img src="assets/frames/input-944.webp" alt="Input, frame 944" width="186" height="149">
+<img src="assets/frames/student-0.webp" alt="Predicted depth, frame 0" width="186" height="149">
+<img src="assets/frames/student-429.webp" alt="Predicted depth, frame 429" width="186" height="149">
+<img src="assets/frames/student-944.webp" alt="Predicted depth, frame 944" width="186" height="149">
+</div>
+        <figcaption>Three frames from SCARED (0, 429 and 944). The top row shows the input video and the bottom row shows EVD-B depth with scale tracking.</figcaption>
+      </figure>
       <section class="project-section overview-section" id="overview" aria-labelledby="overview-title">
         <h2 id="overview-title">Overview</h2>
         <p class="abstract-text">Monocular depth estimation supports endoscopic applications such as 3D reconstruction, measurement, and navigation. EVD learns scale consistent video depth from offline optimization of each training video, without ground truth depth supervision. A teacher produces dense pseudo labels with a common scale, and a streaming student uses short-, medium-, and long-term memory to retain scale information. Optional online point tracking corrects scale drift during inference.</p>
@@ -63,7 +74,7 @@
         <p class="benchmark-intro">Depth estimation with one median-ratio alignment scale per sequence. The table summarizes AbsRel from the paper’s depth results; lower is better. C3VD and SCARED are the training domains, while Hamlyn and SimCol3D are unseen datasets.</p>
         <div class="table-scroll" role="region" aria-label="Depth accuracy results; scroll horizontally on small screens" tabindex="0">
           <table>
-            <caption>Absolute relative error (AbsRel) ↓</caption>
+            <caption>Absolute relative error (AbsRel)</caption>
             <thead>
               <tr><th rowspan="2" scope="col">Method</th><th colspan="2" scope="colgroup">In-domain</th><th colspan="2" scope="colgroup">Unseen datasets</th></tr>
               <tr><th scope="col">C3VD</th><th scope="col">SCARED</th><th scope="col">Hamlyn</th><th scope="col">SimCol3D</th></tr>
@@ -89,10 +100,10 @@
         </div>
         <p class="table-note">EVD students use teacher pseudo labels without ground truth depth supervision. “+ tracking” adds optional online scale correction. † EndoDAV retrained on the same training videos. ‡ EndoStreamDepth uses C3VD ground truth depth supervision. Offline methods optimize each video and are excluded from ranking; bold marks the best result among non-offline methods. Both students include TGM.</p>
       </section>
-      <section class="project-closure"><a class="text-link" href="../">← All projects</a><a class="text-link" href="../RC-EndoDepth/">RC-EndoDepth ↗</a></section>
+      <section class="project-closure"><a class="text-link" href="../">All projects</a><a class="text-link" href="../RC-EndoDepth/">RC-EndoDepth</a></section>
     </div>
   </main>
-  <footer class="site-footer wrap"><span>© <span data-year>2026</span> han12580</span><span>EVD · Endoscopic Video Depth</span><a href="../">Research home ↗</a></footer>
+  <footer class="site-footer wrap"><span>© <span data-year>2026</span> Juntao Han</span><span>EVD · Endoscopic Video Depth</span><a href="../">Research home</a></footer>
   <script src="../assets/site.js" defer></script>
 </body>
 </html>
